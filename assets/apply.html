@@ -1,0 +1,871 @@
+<script>document.title='{{COMPANY}} | {{PAGE_TITLE}}';</script>
+<!-- {{COMPANY}} call funnel lander (/apply). Built from assets/apply.html in /optin-funnel-launch. -->
+
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '{{PIXEL_ID}}');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id={{PIXEL_ID}}&ev=PageView&noscript=1"/></noscript>
+  <!-- End Meta Pixel Code -->
+    <script>
+  (function(){var CLARITY_ID='{{CLARITY_ID}}'; if(!CLARITY_ID)return;
+  (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",CLARITY_ID);try{clarity("set","funnel","{{FUNNEL_TAG}}");clarity("set","page","optin");}catch(e){}})();
+  </script>
+<script>
+    !function(t,e){var o,n,p,r;e.__SV||(window.posthog && window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="an ln init xn Cn Br kn In capture Fn nn calculateEventProperties On register register_once register_for_session unregister unregister_for_session Ln getFeatureFlag getFeatureFlagPayload getFeatureFlagResult getAllFeatureFlags isFeatureEnabled reloadFeatureFlags updateFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys renderSurvey displaySurvey cancelPendingSurvey canRenderSurvey canRenderSurveyAsync Dn identify setPersonProperties unsetPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset shutdown setIdentity clearIdentity get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException addExceptionStep captureLog startExceptionAutocapture stopExceptionAutocapture loadToolbar get_property getSessionProperty An Rn createPersonProfile setInternalOrTestUser $n yn jn opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing get_explicit_consent_status is_capturing clear_opt_in_out_capturing Tn debug Ur Rt getPageViewId captureTraceFeedback captureTraceMetric pn".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+    posthog.init('{{POSTHOG_KEY}}', {
+        api_host: 'https://us.i.posthog.com',
+        defaults: '2026-05-30',
+        person_profiles: 'identified_only', // or 'always' to create profiles for anonymous users as well
+    })
+    posthog.register({funnel: '{{FUNNEL_TAG}}', page: 'optin'})
+    try{var q=new URLSearchParams(location.search),u={};['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){if(q.get(k))u[k]=q.get(k);});if(Object.keys(u).length)posthog.register(u);}catch(e){}
+</script>
+<link rel="prefetch" href="/apply-qualified"><link rel="prefetch" href="/apply-unqualified">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+html,body{
+  margin:0;padding:0;background:#000;
+  max-width:100%;overflow-x:hidden;
+  -webkit-text-size-adjust:100%;   /* stop iOS inflating type on rotate */
+}
+
+#lp{
+  /* brand colors: pull from the client's site */
+  --bg:{{COLOR_BG}};
+  --surface:{{COLOR_SURFACE}};
+  --card:{{COLOR_CARD}};                     /* card fill, one step off black */
+  --text:#ffffff;                     /* --white */
+  --muted:rgba(255,255,255,0.64);
+  --muted-2:rgba(255,255,255,0.40);
+  --line:rgba(255,255,255,0.12);
+  --line-soft:rgba(255,255,255,0.06);
+
+  --accent:{{COLOR_ACCENT}};                   /* CTA fill */
+  --accent-2:{{COLOR_ACCENT_2}};                 /* hover + emphasis */
+  --accent-glow:rgba({{ACCENT_RGB}},0.30);
+  --accent-glow-2:rgba({{ACCENT_RGB}},0.42);
+
+  /* hairline in brand accent */
+  --hair:linear-gradient(to right, rgba({{ACCENT_RGB}},0.45), rgba({{ACCENT_RGB}},0.04));
+
+  /* ---- TYPE + GEOMETRY ---- */
+  --disp:'Space Grotesk',system-ui,sans-serif;
+  --body-font:'DM Sans',system-ui,-apple-system,sans-serif;
+
+  --h1:clamp(2rem,6.2vw,3.5rem);
+  --h2:clamp(1.6rem,5vw,2.6rem);
+  --lead:clamp(1.05rem,2.7vw,1.2rem);
+  --body:clamp(1rem,2.4vw,1.075rem);
+  --radius:16px;
+  --radius-lg:28px;
+
+  position:relative;width:100%;overflow-x:hidden;
+  background:var(--bg);color:var(--text);
+  font-family:var(--body-font);line-height:1.5;letter-spacing:0.01em;
+  -webkit-font-smoothing:antialiased;
+}
+#lp *{box-sizing:border-box;}
+#lp p{margin:0;}
+#lp h1,#lp h2,#lp h3{
+  font-family:var(--disp);font-weight:600;
+  letter-spacing:-0.02em;line-height:1.08;margin:0;
+}
+#lp h1{font-size:var(--h1);}
+#lp h2{font-size:var(--h2);}
+#lp .wrap{max-width:1040px;margin:0 auto;padding:0 22px;}
+#lp .narrow{max-width:760px;}
+#lp .accent{color:var(--accent-2);}
+
+/* ---------- pill button ---------- */
+#lp .btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-height:56px;padding:16px 34px;border-radius:999px;border:0;cursor:pointer;
+  font-family:var(--body-font);font-size:1.05rem;font-weight:700;letter-spacing:0.01em;
+  text-decoration:none;
+  transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
+}
+#lp .btn svg{width:20px;height:20px;}
+#lp .btn-gold{background:var(--accent);color:#14100A;box-shadow:0 12px 34px var(--accent-glow);}
+#lp .btn-gold:hover{transform:translateY(-2px);background:var(--accent-2);color:#160A02;box-shadow:0 18px 44px var(--accent-glow-2);}
+#lp .btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+
+/* ---------- section head + rule divider ---------- */
+#lp .secthead{text-align:center;padding:8px 0 0;}
+#lp .secthead h2{margin:14px auto 0;max-width:22ch;}
+#lp .secthead .sub{margin:14px auto 0;color:var(--muted);font-size:var(--body);max-width:46ch;}
+#lp .rule{max-width:1040px;margin:44px auto;padding:0 22px;}
+#lp .rule span{display:block;height:1px;background:var(--hair);}
+
+/* ---------- 1. HERO ---------- */
+#lp .hero{padding:44px 0 0;text-align:center;}
+#lp .hero .wrap{max-width:1180px;}
+#lp .eyebrow{font-size:13px;font-weight:500;letter-spacing:0.08em;color:var(--accent);}
+#lp .hero h1{margin:12px auto 0;max-width:24ch;}
+#lp .hero .lead{margin:14px auto 0;color:var(--muted);font-size:var(--lead);max-width:60ch;}
+#lp .trustrow{margin:16px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px;font-size:14px;color:var(--muted);}
+#lp .herogrid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:24px;text-align:left;}
+#lp .herogrid .vslframe{order:-1;} /* video above the form */
+
+/* ---------- 2. VSL ---------- */
+#lp .vslframe{
+  position:relative;max-width:900px;margin:0 auto;width:100%;
+  border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  background:#000;
+  box-shadow:0 30px 80px rgba(0,0,0,0.9), inset 0 0 0 1px rgba({{ACCENT_RGB}},0.05);
+}
+#lp .vslframe::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:var(--hair);z-index:2;
+}
+#lp .vslframe wistia-player,
+#lp .vslframe iframe{display:block;width:100%;aspect-ratio:16/9;border:0;}
+#lp .vsl-unmute{
+  position:absolute;right:14px;bottom:14px;z-index:3;
+  display:inline-flex;align-items:center;gap:8px;
+  padding:9px 16px;border:0;border-radius:999px;cursor:pointer;
+  background:rgba(0,0,0,0.6);color:var(--text);
+  font-family:var(--body-font);font-size:13px;font-weight:600;
+  backdrop-filter:blur(4px);transition:opacity .2s ease;
+}
+#lp .vsl-unmute.is-hidden{opacity:0;pointer-events:none;}
+
+/* ---------- 3. QUIZ CARD ---------- */
+#lp .formcard{
+  position:relative;overflow:hidden;
+  border:1px solid var(--line);border-radius:var(--radius-lg);
+  background:var(--card);
+  box-shadow:0 30px 80px rgba(0,0,0,0.5);
+}
+#lp .formcard::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:var(--hair);z-index:2;
+}
+
+/* ---------- 3b. SURVEY ---------- */
+#lp .survey{padding:24px 24px 24px;min-height:462px;}
+#lp .sv-top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:24px;margin-bottom:10px;}
+#lp .sv-back{background:none;border:0;padding:4px 0;color:var(--muted);font-family:var(--body-font);font-size:14px;cursor:pointer;}
+#lp .sv-back:hover{color:var(--accent);}
+#lp .sv-back[hidden]{display:block;visibility:hidden;}
+#lp .sv-count{font-size:12px;letter-spacing:0.06em;color:var(--muted-2);}
+#lp .sv-bar{height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin-bottom:22px;}
+#lp .sv-fill{height:100%;width:100%;border-radius:99px;background:var(--accent);transform-origin:left;transform:scaleX(.2);transition:transform .3s ease;}
+#lp .sv-q{margin:0 0 18px;font-family:var(--disp);font-size:1.3rem;font-weight:600;line-height:1.25;color:var(--text);outline:none;}
+#lp .sv-screen.enter{animation:svIn .18s ease-out;}
+@keyframes svIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+#lp .sv-opts{display:grid;gap:10px;}
+#lp .sv-opt{
+  width:100%;min-height:54px;padding:14px 18px;text-align:left;cursor:pointer;
+  border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);
+  font-family:var(--body-font);font-size:16px;font-weight:500;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+  transition:border-color .12s ease,background-color .12s ease,color .12s ease;
+}
+@media (hover:hover){#lp .sv-opt:hover{border-color:var(--accent);}}
+#lp .sv-opt:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+#lp .sv-opt[aria-pressed=true]{border-color:var(--accent);background:rgba({{ACCENT_RGB}},0.12);color:var(--accent);}
+#lp .sv-form{display:grid;gap:12px;}
+#lp .sv-opts[hidden],#lp .sv-form[hidden]{display:none;}
+#lp .sv-two{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+#lp .oin{
+  width:100%;min-height:54px;padding:14px 18px;
+  border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);
+  font-family:var(--body-font);font-size:16px; /* 16px stops iOS zooming the page on focus */
+}
+#lp .oin::placeholder{color:var(--muted-2);}
+#lp .oin:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow);}
+#lp .sv-consent{display:flex;align-items:flex-start;gap:10px;font-size:12px;line-height:1.5;color:var(--muted);cursor:pointer;}
+#lp .sv-consent input{flex:none;width:20px;height:20px;margin:1px 0 0;accent-color:var(--accent);}
+#lp .sv-form .btn{width:100%;margin-top:2px;touch-action:manipulation;}
+#lp .sv-trust{margin:2px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px;font-size:12.5px;color:var(--muted);}
+#lp .oerr{margin:0;text-align:center;font-size:13.5px;color:#ff8a7a;}
+#lp .oerr:empty{display:none;}
+#lp .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;}
+#lp .sv-wait{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:360px;text-align:center;gap:6px;}
+#lp .sv-wait[hidden]{display:none;}
+#lp .sv-spin{width:44px;height:44px;margin-bottom:14px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--accent);animation:svSpin .8s linear infinite;}
+@keyframes svSpin{to{transform:rotate(360deg);}}
+#lp .sv-wait b{font-size:1.1rem;color:var(--text);}
+#lp .sv-wait span{font-size:14px;color:var(--muted);}
+#lp .sv-wait .btn{margin-top:16px;}
+@media (max-width:560px){
+  #lp .survey{padding:14px 16px 16px;min-height:0;}
+  #lp .sv-top{margin-bottom:6px;}
+  #lp .sv-bar{margin-bottom:12px;}
+  #lp .sv-q{font-size:1.12rem;margin-bottom:12px;}
+  #lp .sv-opts{gap:8px;}
+  #lp .sv-opt{min-height:48px;padding:10px 16px;}
+}
+@media (prefers-reduced-motion:reduce){
+  #lp .sv-screen.enter{animation:none;}
+  #lp .sv-fill{transition:none;}
+}
+
+/* ---------- 4. SOCIAL PROOF ---------- */
+
+/* video testimonials */
+#lp .vidproof{
+  display:grid;grid-template-columns:minmax(0,330px);justify-content:center;
+  gap:20px;margin:32px auto 0;
+}
+#lp .vidcard{width:100%;}
+/* portrait 9:16 - these are phone-shot client clips */
+#lp .vidcard .frame{
+  position:relative;overflow:hidden;aspect-ratio:9/16;
+  border:1px solid var(--line);border-radius:var(--radius);background:#000;
+  box-shadow:0 24px 60px rgba(0,0,0,0.7);
+}
+#lp .vidcard .frame::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:var(--hair);z-index:2;
+}
+#lp .vidcard .frame wistia-player,
+#lp .vidcard .frame iframe{position:absolute;inset:0;width:100%;height:100%;display:block;border:0;}
+/* ---------- 4b. CONTENT SECTIONS ---------- */
+#lp .sec{padding:0;}
+#lp .sec .body{margin:16px auto 0;color:var(--muted);font-size:var(--body);max-width:64ch;text-align:center;}
+#lp .grid3,#lp .grid2{display:grid;grid-template-columns:1fr;gap:14px;margin-top:30px;}
+#lp .card{
+  position:relative;overflow:hidden;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);
+  padding:26px 24px;
+}
+#lp .card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:var(--hair);}
+#lp .card .num{font-family:var(--disp);font-weight:600;font-size:1.5rem;color:var(--accent-2);line-height:1;}
+#lp .card h3{margin-top:12px;font-size:1.2rem;}
+#lp .card p{margin-top:10px;color:var(--muted);font-size:15.5px;}
+#lp .card ul{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:10px;color:var(--muted);font-size:15.5px;}
+#lp .card.win{border-color:rgba({{ACCENT_RGB}},0.45);}
+#lp .card.win ul{color:var(--text);}
+#lp .vsl-depth{margin-top:28px;max-width:820px;}
+#lp .vsl-play{
+  position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;cursor:pointer;
+  background:#000 center/cover no-repeat;
+}
+#lp .vsl-play span{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:76px;height:76px;border-radius:50%;background:var(--accent);color:#14100A;
+  display:flex;align-items:center;justify-content:center;font-size:26px;
+  box-shadow:0 12px 34px var(--accent-glow);
+}
+#lp .faq{max-width:760px;margin:30px auto 0;display:grid;gap:10px;}
+#lp .faq details{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);}
+#lp .faq summary{cursor:pointer;padding:16px 20px;font-weight:700;font-size:16px;color:var(--text);}
+#lp .faq summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+#lp .faq p{padding:0 20px 18px;color:var(--muted);font-size:15.5px;}
+#lp .finalcta{text-align:center;}
+#lp .finalcta .btn{margin-top:24px;}
+
+/* ---------- 5. FOOTER ---------- */
+#lp .footer{border-top:1px solid var(--line);margin-top:52px;padding:36px 0 40px;text-align:center;}
+#lp .footer .logo{font-family:var(--disp);font-weight:600;font-size:1.15rem;letter-spacing:-0.01em;color:var(--text);}
+#lp .footer .logo span{color:var(--accent-2);}
+#lp .footer .links{margin:8px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:0 12px;font-size:13px;}
+/* 44px minimum tap target - these were 20px */
+#lp .footer .links a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;}
+#lp .footer a{color:var(--muted);text-decoration:none;}
+#lp .footer a:hover{color:var(--text);}
+#lp .footer .disclaimer{margin:16px auto 0;color:var(--muted-2);font-size:12.5px;line-height:1.6;max-width:54ch;}
+#lp .footer .copy{margin:14px 0 0;color:var(--muted-2);font-size:12px;}
+
+/* ---------- MOTION ---------- */
+#lp .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease, transform .7s ease;}
+#lp .reveal.in{opacity:1;transform:none;}
+
+/* ---------- RESPONSIVE ---------- */
+@media (min-width:760px){
+  #lp .vidproof{grid-template-columns:repeat(3,minmax(0,300px));}
+  #lp .grid3{grid-template-columns:repeat(3,1fr);}
+  #lp .grid2{grid-template-columns:repeat(2,1fr);}
+}
+@media (min-width:960px){
+  #lp .hero{padding:36px 0 0;}
+  #lp .hero h1{font-size:2.6rem;max-width:32ch;}
+  #lp .hero .lead{font-size:1.05rem;max-width:70ch;}
+  #lp .herogrid{grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:26px;align-items:center;}
+}
+@media (max-width:560px){
+  #lp .hero{padding:16px 0 0;}
+  #lp .eyebrow{font-size:11.5px;letter-spacing:0.04em;}
+  #lp .hero h1{margin-top:6px;font-size:1.42rem;}
+  #lp .hero .lead{margin-top:8px;font-size:13.5px;line-height:1.4;}
+  #lp .herogrid{margin-top:12px;gap:16px;}
+  #lp .wrap{padding:0 18px;}
+  #lp .rule{margin:32px auto;padding:0 18px;}
+
+  #lp .btn{padding:15px 22px;font-size:1rem;}
+
+  /* softer corners read better at narrow widths */
+  #lp .vslframe{border-radius:12px;}
+  #lp .formcard{border-radius:20px;}
+  #lp .card{padding:22px 20px;border-radius:20px;}
+  #lp .vidproof{gap:24px;margin-top:24px;}
+  #lp .vidcard .frame{border-radius:12px;}
+
+  #lp .secthead{padding:0;}
+  #lp .footer{margin-top:44px;padding:30px 0 36px;}
+}
+
+/* very narrow phones (iPhone SE, 320px) */
+@media (max-width:360px){
+  #lp .wrap{padding:0 15px;}
+}
+
+/* landscape phone - don't let the hero eat the whole screen */
+@media (max-height:520px) and (orientation:landscape){
+  #lp .hero{padding:22px 0 0;}
+}
+@media (prefers-reduced-motion:reduce){
+  #lp .reveal{opacity:1;transform:none;transition:none;}
+  #lp .btn{transition:none;}
+}
+</style>
+<noscript><style>#lp .reveal{opacity:1!important;transform:none!important;}</style></noscript>
+
+<!-- Wistia classic player loader. Required in addition to the per-video
+     type="module" embed scripts further down. Without it the
+     <wistia-player> custom element never registers, :not(:defined) keeps
+     matching, and every testimonial stays stuck on its blurred swatch. -->
+<script src="https://fast.wistia.com/player.js" async></script>
+
+
+
+<div id="lp">
+
+  <!-- ================= 1. HERO: QUIZ + VSL ================= -->
+  <section class="hero" id="apply">
+    <div class="wrap">
+      <p class="eyebrow">{{EYEBROW}}</p>
+      <h1>{{H1_HTML}}</h1>
+      <p class="lead">{{HERO_SUB}}</p>
+
+      <div class="herogrid">
+        <div class="formcard">
+        <div class="survey" id="survey" data-source="vsl-optin">
+          <div id="sv-main">
+            <div class="sv-top">
+              <button type="button" class="sv-back" id="sv-back" hidden>&larr; Back</button>
+              <span class="sv-count" id="sv-count" aria-live="polite"></span>
+            </div>
+            <div class="sv-bar" aria-hidden="true"><div class="sv-fill" id="sv-fill"></div></div>
+            <div class="sv-screen" id="sv-screen">
+              <h3 class="sv-q" id="sv-q" tabindex="-1"></h3>
+              <div class="sv-opts" id="sv-opts"></div>
+              <form class="sv-form" id="sv-form" novalidate hidden>
+                <div class="sv-two">
+                  <input class="oin" type="text" name="firstName" placeholder="First name" autocomplete="given-name" autocapitalize="words" aria-label="First name">
+                  <input class="oin" type="text" name="lastName" placeholder="Last name" autocomplete="family-name" autocapitalize="words" aria-label="Last name">
+                </div>
+                <input class="oin" type="email" name="email" placeholder="Email address" autocomplete="email" autocapitalize="off" spellcheck="false" inputmode="email" aria-label="Email address">
+                <input class="oin" type="tel" name="phone" placeholder="(555) 123-4567" autocomplete="tel" inputmode="tel" aria-label="Mobile phone">
+                <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+                <label class="sv-consent">
+                  <input type="checkbox" name="consent">
+                  <span>I consent to receive communications from {{COMPANY}}, including calls, texts, and emails, at the number and email provided, including via automated technology. Consent is not a condition of purchase. Message and data rates may apply. Reply STOP to opt out.</span>
+                </label>
+                <p class="oerr" id="sv-err" role="alert"></p>
+                <button class="btn btn-gold" type="submit">See My Results</button>
+                <ul class="sv-trust">
+                  <li>{{CONTACT_TRUST_1}}</li>
+                  <li>{{CONTACT_TRUST_2}}</li>
+                  <li>{{CONTACT_TRUST_3}}</li>
+                </ul>
+              </form>
+            </div>
+          </div>
+          <div class="sv-wait" id="sv-wait" hidden>
+            <div class="sv-spin" id="sv-spin"></div>
+            <b id="sv-wait-t">{{WAIT_TEXT}}</b>
+            <span id="sv-wait-s">This will only take a moment</span>
+            <button type="button" class="btn btn-gold" id="sv-retry" hidden>Try Again</button>
+          </div>
+        </div>
+        </div>
+        <div class="vslframe">
+
+        <!-- VSL on Vimeo. Autoplays muted per browser policy. "Tap for sound" uses the
+             Vimeo Player SDK, because a click inside a cross-origin iframe cannot unmute it. -->
+        <iframe id="lp-vsl"
+                src="https://player.vimeo.com/video/{{VIMEO_ID}}?title=0&byline=0&portrait=0&badge=0&autopause=0&player_id=lp-vsl&app_id=58479&autoplay=1&muted=1&playsinline=1"
+                allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                title="{{COMPANY}} VSL"></iframe>
+
+        <button type="button" class="vsl-unmute" id="lp-vsl-unmute" aria-label="Tap for sound">
+          <span class="ico">&#128264;</span> Tap for sound
+        </button>
+
+        </div>
+      </div>
+      <ul class="trustrow">
+        <li>{{TRUST_1}}</li>
+        <li>{{TRUST_2}}</li>
+        <li>{{TRUST_3}}</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="rule reveal"><span></span></div>
+
+  <!-- ================= 2. WHY ================= -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="secthead">
+        <h2 class="reveal">{{WHY_H2}}</h2>
+      </div>
+      <p class="body reveal">{{WHY_BODY}}</p>
+    </div>
+  </section>
+
+  <div class="rule reveal"><span></span></div>
+
+  <!-- ================= 3. STEPS ================= -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="grid3">
+        <div class="card reveal">
+          <div class="num">01</div>
+          <h3>{{STEP1_T}}</h3>
+          <p>{{STEP1_B}}</p>
+        </div>
+        <div class="card reveal">
+          <div class="num">02</div>
+          <h3>{{STEP2_T}}</h3>
+          <p>{{STEP2_B}}</p>
+        </div>
+        <div class="card reveal">
+          <div class="num">03</div>
+          <h3>{{STEP3_T}}</h3>
+          <p>{{STEP3_B}}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="rule reveal"><span></span></div>
+
+  <!-- ================= 4. TWO PATHS ================= -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="secthead">
+        <h2 class="reveal">{{PATHS_H2}}</h2>
+      </div>
+      <div class="grid2">
+        <div class="card reveal">
+          <h3>{{PATH_A_T}}</h3>
+          <ul>
+            <li>{{PATH_A_1}}</li>
+            <li>{{PATH_A_2}}</li>
+            <li>{{PATH_A_3}}</li>
+            <li>{{PATH_A_4}}</li>
+            <li>{{PATH_A_5}}</li>
+          </ul>
+        </div>
+        <div class="card win reveal">
+          <h3>The {{COMPANY}} Way</h3>
+          <ul>
+            <li>{{PATH_B_1}}</li>
+            <li>{{PATH_B_2}}</li>
+            <li>{{PATH_B_3}}</li>
+            <li>{{PATH_B_4}}</li>
+            <li>{{PATH_B_5}}</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="rule reveal"><span></span></div>
+
+  <!-- ================= 5. VSL DEPTH (loads on click) ================= -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="secthead">
+        <h2 class="reveal">Watch The Full Breakdown</h2>
+      </div>
+      <p class="body reveal">{{VSL_DEPTH_BODY}}</p>
+      <div class="vslframe vsl-depth reveal" id="lp-depth">
+        <button type="button" class="vsl-play" id="lp-depth-play" aria-label="Play the full breakdown"
+                style="background-image:url('{{VIMEO_THUMB_URL}}')"><span>&#9654;</span></button>
+      </div>
+    </div>
+  </section>
+
+  <div class="rule reveal"><span></span></div>
+
+  <!-- ================= 6. RISK REVERSAL ================= -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="secthead">
+        <h2 class="reveal">{{RISK_H2}}</h2>
+      </div>
+      <p class="body reveal">{{RISK_BODY}}</p>
+    </div>
+  </section>
+
+  <div class="rule reveal"><span></span></div>
+
+  <!-- ================= 7. CLIENT VIDEOS ================= -->
+  <section class="proof">
+    <div class="wrap">
+      <div class="secthead">
+        <h2 class="reveal">Hear It From Clients</h2>
+      </div>
+
+      <!-- ============================================================
+           VIDEO TESTIMONIALS - live clips, portrait 9:16.
+
+           Captions are intentionally absent. These are real clients on
+           camera, and the only names available were placeholders. Never
+           attach an invented name or dollar amount to a real person's
+           face. Add a .cap block only with real, client-supplied details. If there are no real clips, delete this whole section.
+           ============================================================ -->
+      <div class="vidproof">
+{{TESTIMONIALS_HTML}}
+      </div>
+
+    </div>
+  </section>
+
+  <div class="rule reveal"><span></span></div>
+
+  <!-- ================= 8. FAQ ================= -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="secthead">
+        <h2 class="reveal">FAQ</h2>
+      </div>
+      <div class="faq">
+{{FAQ_HTML}}
+      </div>
+    </div>
+  </section>
+
+  <div class="rule reveal"><span></span></div>
+
+  <!-- ================= 9. FINAL CTA ================= -->
+  <section class="sec finalcta">
+    <div class="wrap">
+      <div class="secthead">
+        <h2 class="reveal">{{FINAL_H2}}</h2>
+      </div>
+      <p class="body reveal">{{FINAL_BODY}}</p>
+      <a class="btn btn-gold reveal" href="#apply" data-quiz-cta>{{CTA}}</a>
+    </div>
+  </section>
+
+  <!-- ================= 10. FOOTER ================= -->
+  <footer class="footer">
+    <div class="wrap">
+      <div class="logo">{{COMPANY}}<span>.</span></div>
+      <div class="links">
+        <a href="/privacy-policy">Privacy Policy</a>
+        <a href="/terms">Terms</a>
+      </div>
+      <p class="disclaimer">{{DISCLAIMER}}</p>
+      <p class="copy">&copy; {{YEAR}} {{COMPANY}}. All rights reserved.</p>
+    </div>
+  </footer>
+
+</div>
+
+<!-- survey -> GHL Inbound Webhook -> qualified / unqualified page -->
+<script>
+(function(){
+  var WEBHOOK_URL = '{{WEBHOOK_URL}}';
+  var QUALIFIED_URL = '/apply-qualified?via=survey', UNQUALIFIED_URL = '/apply-unqualified';
+  var SEND_TIMEOUT = 6000, SEND_TRIES = 3, MIN_WAIT = 1200, ADVANCE_MS = 180;
+  var STATE_KEY = '{{SLUG}}_survey_v1'; /* bump if question options change */
+
+  var QUESTIONS = {{QUESTIONS_JS}};
+  var CONTACT_LABEL = "Where should we send your results?";
+  var TOTAL = QUESTIONS.length + 1;
+  var QUALIFY_KEY = '{{QUALIFY_KEY}}', QUALIFY_VALUES = {{QUALIFY_VALUES_JS}};
+
+  /* pure rules, exposed for the test script */
+  function isQualified(a){ return QUALIFY_VALUES.indexOf(a[QUALIFY_KEY]) > -1; }
+  function phoneDigits(v){ var d = String(v||'').replace(/\D/g,''); if(d.length === 11 && d.charAt(0) === '1') d = d.slice(1); return d.slice(0,10); }
+  function phoneValid(d){ return /^[2-9]\d{2}[2-9]\d{6}$/.test(d); }
+  function phoneMask(d){ return d.length <= 3 ? d : d.length <= 6 ? '('+d.slice(0,3)+') '+d.slice(3) : '('+d.slice(0,3)+') '+d.slice(3,6)+'-'+d.slice(6); }
+  function emailValid(v){ return /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v); }
+  window.__lpSurvey = {isQualified:isQualified, phoneDigits:phoneDigits, phoneValid:phoneValid, phoneMask:phoneMask, emailValid:emailValid, QUESTIONS:QUESTIONS};
+
+  var root = document.getElementById('survey'); if(!root) return;
+  var $ = function(id){ return document.getElementById(id); };
+  var main = $('sv-main'), wait = $('sv-wait'), screen = $('sv-screen'), qEl = $('sv-q'), opts = $('sv-opts'),
+      form = $('sv-form'), errEl = $('sv-err'), back = $('sv-back'), count = $('sv-count'), fill = $('sv-fill'),
+      spin = $('sv-spin'), waitT = $('sv-wait-t'), waitS = $('sv-wait-s'), retry = $('sv-retry');
+
+  /* storage can throw or be blocked in in-app browsers: memory is the fallback */
+  var mem = {};
+  function sget(k){ try{ var v = sessionStorage.getItem(k); if(v !== null) return v; }catch(e){} return mem.hasOwnProperty(k) ? mem[k] : null; }
+  function sset(k,v){ mem[k] = v; try{ sessionStorage.setItem(k,v); }catch(e){} }
+  function sdel(k){ delete mem[k]; try{ sessionStorage.removeItem(k); }catch(e){} }
+  function track(ev,p){ try{ posthog.capture(ev,p||{}); }catch(e){} }
+
+  /* first-touch attribution */
+  var ATTR = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid'];
+  (function(){
+    var q; try{ q = new URLSearchParams(location.search); }catch(e){ return; }
+    if(!sget('{{SLUG}}_attr')){
+      var a = {landing:location.href, referrer:document.referrer||''};
+      ATTR.forEach(function(k){ a[k] = q.get(k) || ''; });
+      sset('{{SLUG}}_attr', JSON.stringify(a));
+    }
+  })();
+  function attr(){ try{ return JSON.parse(sget('{{SLUG}}_attr')) || {}; }catch(e){ return {}; } }
+  function cookie(n){ var m = document.cookie.match(new RegExp('(?:^|; )'+n+'=([^;]*)')); return m ? decodeURIComponent(m[1]) : ''; }
+
+  var state = {step:0, answers:{}};
+  try{ var saved = JSON.parse(sget(STATE_KEY)); if(saved && saved.answers){ state.answers = saved.answers; state.step = saved.step|0; } }catch(e){}
+  function save(){ sset(STATE_KEY, JSON.stringify(state)); }
+  function firstOpen(){ for(var i=0;i<QUESTIONS.length;i++){ if(!state.answers[QUESTIONS[i].key]) return i; } return QUESTIONS.length; }
+  function clamp(n){ return Math.max(0, Math.min(n, firstOpen())); }
+
+  var locked = false, timer = null, submitting = false, viewed = {};
+
+  function render(n){
+    if(timer){ clearTimeout(timer); timer = null; }
+    state.step = clamp(n); save();
+    var s = state.step, onContact = s === QUESTIONS.length;
+    back.hidden = s === 0;
+    count.textContent = (s+1)+' of '+TOTAL;
+    fill.style.transform = 'scaleX('+((s+1)/TOTAL)+')';
+    qEl.textContent = onContact ? CONTACT_LABEL : QUESTIONS[s].label;
+    opts.hidden = onContact; form.hidden = !onContact;
+    errEl.textContent = '';
+    if(!onContact){
+      var q = QUESTIONS[s], frag = document.createDocumentFragment();
+      q.options.forEach(function(o){
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'sv-opt'; b.textContent = o;
+        b.setAttribute('aria-pressed', state.answers[q.key] === o ? 'true' : 'false');
+        b.setAttribute('data-v', o);
+        frag.appendChild(b);
+      });
+      opts.textContent = ''; opts.appendChild(frag);
+    }
+    screen.classList.remove('enter'); void screen.offsetWidth; screen.classList.add('enter');
+    locked = false;
+    if(!viewed[s]){ viewed[s] = 1; track('survey_step_viewed',{step:s+1, key:onContact?'contact':QUESTIONS[s].key}); }
+  }
+  function keepVisible(){
+    var r = root.getBoundingClientRect();
+    if(r.top < 0 || r.top > window.innerHeight * 0.5 || r.bottom > window.innerHeight){ window.scrollTo(0, window.pageYOffset + r.top - 12); }
+    try{ qEl.focus({preventScroll:true}); }catch(e){}
+  }
+  function hstate(n,pushed){ return {lpStep:n, lpPushed:!!pushed}; }
+  function go(n){
+    render(n);
+    try{ history.pushState(hstate(state.step,true),''); }catch(e){}
+    keepVisible();
+  }
+
+  /* one delegated listener: re-rendering never stacks handlers */
+  opts.addEventListener('click', function(ev){
+    var b = ev.target.closest ? ev.target.closest('.sv-opt') : null;
+    if(!b || locked) return;
+    locked = true; /* blocks the double tap that would skip a question */
+    var q = QUESTIONS[state.step], v = b.getAttribute('data-v');
+    state.answers[q.key] = v; save();
+    Array.prototype.forEach.call(opts.children,function(c){ c.setAttribute('aria-pressed', c === b ? 'true' : 'false'); });
+    track('survey_answered',{step:state.step+1, key:q.key, value:v});
+    timer = setTimeout(function(){ timer = null; go(state.step+1); }, ADVANCE_MS);
+  });
+
+  back.addEventListener('click', function(){
+    if(submitting) return;
+    var h = history.state;
+    if(h && h.lpPushed){ history.back(); return; } /* popstate renders it */
+    var n = Math.max(0, state.step-1); render(n);
+    try{ history.replaceState(hstate(n,false),''); }catch(e){}
+    keepVisible();
+  });
+  window.addEventListener('popstate', function(ev){
+    if(submitting) return;
+    var h = ev.state;
+    render(h && typeof h.lpStep === 'number' ? h.lpStep : 0);
+    keepVisible();
+  });
+
+  /* every CTA lands on the quiz at the current step */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-quiz-cta]'), function(a){
+    a.addEventListener('click', function(ev){
+      ev.preventDefault();
+      var r = root.getBoundingClientRect();
+      window.scrollTo({top:window.pageYOffset + r.top - 12, behavior:'smooth'});
+      try{ qEl.focus({preventScroll:true}); }catch(e){}
+    });
+  });
+
+  /* phone mask: only reformat at the end of the field so mid-string edits keep the caret */
+  var phoneIn = form.elements.phone;
+  function maskPhone(){
+    var atEnd = phoneIn.selectionStart === null || phoneIn.selectionStart === phoneIn.value.length;
+    if(atEnd) phoneIn.value = phoneMask(phoneDigits(phoneIn.value));
+  }
+  phoneIn.addEventListener('input', maskPhone);
+  phoneIn.addEventListener('change', maskPhone);
+  form.addEventListener('input', function(){ errEl.textContent = ''; });
+
+  function showWait(mode){
+    main.hidden = true; wait.hidden = false;
+    var failed = mode === 'failed';
+    spin.hidden = failed; spin.style.display = failed ? 'none' : '';
+    retry.hidden = !failed; retry.style.display = failed ? '' : 'none';
+    waitT.textContent = failed ? 'We could not send your info' : '{{WAIT_TEXT}}';
+    waitS.textContent = failed ? 'Check your connection and try again. Your answers are saved.' : 'This will only take a moment';
+  }
+  function hideWait(){ wait.hidden = true; main.hidden = false; }
+
+  function buildPayload(c){
+    var a = attr(), q = state.answers, fbc = cookie('_fbc');
+    if(!fbc && a.fbclid) fbc = 'fb.1.'+Date.now()+'.'+a.fbclid;
+    return {
+      firstName:c.firstName, lastName:c.lastName, email:c.email, phone:'+1'+c.phone,
+      {{ANSWER_PAYLOAD}}
+      qualified: isQualified(q) ? 'yes' : 'no', alertLabel: isQualified(q) ? '🔥 QUALIFIED' : 'Not qualified', consent:'yes',
+      utm_source:a.utm_source||'', utm_medium:a.utm_medium||'', utm_campaign:a.utm_campaign||'',
+      utm_content:a.utm_content||'', utm_term:a.utm_term||'', fbclid:a.fbclid||'', fbc:fbc, fbp:cookie('_fbp'),
+      source:root.getAttribute('data-source'), page:a.landing||location.href, submittedAt:new Date().toISOString()
+    };
+  }
+  function sendOnce(body){
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var t = ctrl ? setTimeout(function(){ ctrl.abort(); }, SEND_TIMEOUT) : null;
+    var o = {method:'POST', headers:{'Content-Type':'application/json'}, body:body};
+    if(ctrl) o.signal = ctrl.signal;
+    return fetch(WEBHOOK_URL,o).then(function(r){
+      if(t) clearTimeout(t);
+      if(!r.ok) throw new Error('status '+r.status);
+    },function(e){ if(t) clearTimeout(t); throw e; });
+  }
+  function send(body,left){
+    return sendOnce(body).catch(function(e){
+      if(left <= 1) throw e;
+      return new Promise(function(res){ setTimeout(res, 600); }).then(function(){ return send(body,left-1); });
+    });
+  }
+  function finish(c){
+    var payload = buildPayload(c), body = JSON.stringify(payload), yes = payload.qualified === 'yes';
+    showWait('wait');
+    var floor = new Promise(function(res){ setTimeout(res, MIN_WAIT); });
+    Promise.all([send(body,SEND_TRIES), floor]).then(function(){
+      track('survey_submitted',{qualified:yes});
+      sdel(STATE_KEY);
+      location.replace(yes ? QUALIFIED_URL : UNQUALIFIED_URL);
+    }).catch(function(e){
+      submitting = false; pending = c;
+      track('survey_submit_failed',{error:String(e&&e.message||e)});
+      showWait('failed');
+    });
+  }
+  var pending = null;
+  retry.addEventListener('click', function(){
+    if(submitting || !pending) return;
+    submitting = true; finish(pending);
+  });
+
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    if(submitting) return;
+    var el = form.elements, firstName = el.firstName.value.trim().replace(/\s+/g,' '), lastName = el.lastName.value.trim().replace(/\s+/g,' '),
+        email = el.email.value.trim(), phone = phoneDigits(el.phone.value);
+    if(firstOpen() < QUESTIONS.length) return render(firstOpen());
+    if(el.website.value !== ''){ location.replace(UNQUALIFIED_URL); return; } /* honeypot: bots get nothing */
+    function bad(msg,field){ errEl.textContent = msg; if(field) field.focus(); }
+    if(!firstName) return bad('Please enter your first name.',el.firstName);
+    if(!lastName) return bad('Please enter your last name.',el.lastName);
+    if(!emailValid(email)) return bad('Please enter a valid email.',el.email);
+    if(!phoneValid(phone)) return bad('Please enter a valid 10-digit phone number.',el.phone);
+    if(!el.consent.checked) return bad('Please check the box so we can contact you.');
+    submitting = true;
+    finish({firstName:firstName,lastName:lastName,email:email,phone:phone});
+  });
+
+  /* back/forward cache: never strand someone on the spinner */
+  window.addEventListener('pageshow', function(ev){
+    if(ev.persisted){ submitting = false; hideWait(); render(state.step); }
+  });
+
+  try{ history.replaceState(hstate(clamp(state.step), !!(history.state && history.state.lpPushed)),''); }catch(e){}
+  render(state.step);
+})();
+</script>
+
+
+<!-- Vimeo Player SDK loader (VSL tap-for-sound) -->
+<script src="https://player.vimeo.com/api/player.js"></script>
+<script>
+(function(){
+  var iframe = document.getElementById('lp-vsl');
+  var btn = document.getElementById('lp-vsl-unmute');
+  var playBtn = document.getElementById('lp-depth-play');
+  if (!iframe || !btn || !window.Vimeo) return;
+  var player = new Vimeo.Player(iframe), depth = null;
+
+  /* one video at a time: hero VSL, depth VSL, client clips */
+  function others(active){
+    if(active !== player) player.pause().catch(function(){});
+    if(depth && active !== depth) depth.pause().catch(function(){});
+    Array.prototype.forEach.call(document.querySelectorAll('#lp wistia-player'),function(w){
+      if(w !== active && w.pause){ try{ var p = w.pause(); if(p && p.catch) p.catch(function(){}); }catch(e){} }
+    });
+  }
+
+  btn.addEventListener('click', function(){
+    others(player);
+    player.setMuted(false);
+    player.play().catch(function(){});
+    btn.classList.add('is-hidden');
+    try{ posthog.capture('vsl_unmute'); }catch(e){}
+  });
+
+  playBtn.addEventListener('click', function(){
+    var f = document.createElement('iframe');
+    f.src = 'https://player.vimeo.com/video/{{VIMEO_ID}}?title=0&byline=0&portrait=0&badge=0&autopause=0&player_id=lp-vsl-depth&app_id=58479&autoplay=1&playsinline=1';
+    f.allow = 'autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share';
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    f.title = '{{COMPANY}} VSL';
+    playBtn.parentNode.replaceChild(f, playBtn);
+    depth = new Vimeo.Player(f);
+    depth.on('play', function(){ others(depth); });
+    others(depth);
+  });
+
+  /* a muted autoplay in the hero must not stop a clip someone chose to play */
+  player.on('play', function(){ if(depth) depth.pause().catch(function(){}); });
+  document.getElementById('lp').addEventListener('play', function(ev){
+    if(ev.target && ev.target.tagName === 'WISTIA-PLAYER') others(ev.target);
+  }, true);
+})();
+</script>
+
+<!-- reveal-on-scroll -->
+<script>
+(function(){
+  var root=document.getElementById('lp'); if(!root) return;
+
+  /* scroll reveal */
+  var els=root.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){
+    Array.prototype.forEach.call(els,function(e){e.classList.add('in');});
+  } else {
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(x){
+        if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}
+      });
+    },{threshold:0.1,rootMargin:'0px 0px -6% 0px'});
+    Array.prototype.forEach.call(els,function(e){io.observe(e);});
+  }
+  /* safety net: never leave content hidden */
+  setTimeout(function(){Array.prototype.forEach.call(els,function(e){e.classList.add('in');});},2500);
+
+})();
+</script>
